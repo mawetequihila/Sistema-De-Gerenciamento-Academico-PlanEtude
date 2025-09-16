@@ -1,0 +1,64 @@
+<!-- DENTRO DE: views/ra-teste.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teste de Realidade Aumentada - PlanÉtude</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 1. Carregar as bibliotecas A-Frame e AR.js -->
+  <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; }
+    .arjs-loader {
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-color: rgba(0, 0, 0, 0.8 );
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-family: sans-serif;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body style="margin : 0px; overflow: hidden;">
+
+  <!-- Tela de carregamento para a câmara -->
+  <div class="arjs-loader">
+    <div>A iniciar a experiência de RA...  
+Por favor, aponte a câmara para o marcador Hiro.</div>
+  </div>
+
+  <!-- 2. Definir a cena A-Frame com AR.js -->
+  <!-- 'sourceType: webcam;' ativa a câmara -->
+  <!-- 'debugUIEnabled: false;' esconde a UI de depuração -->
+  <a-scene
+    vr-mode-ui="enabled: false;"
+    renderer="logarithmicDepthBuffer: true;"
+    embedded
+    arjs="sourceType: webcam; debugUIEnabled: false;"
+  >
+    <!-- 3. Definir o marcador que a câmara irá procurar -->
+    <!-- 'preset: hiro' usa um marcador padrão bem conhecido -->
+    <a-marker preset="hiro">
+      
+      <!-- 4. O conteúdo que aparecerá sobre o marcador -->
+      <!-- Um cubo vermelho que roda lentamente -->
+      <a-box
+        position="0 0.5 0"
+        material="color: #E74C3C;"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 4000; easing: linear;"
+      ></a-box>
+
+    </a-marker>
+
+    <!-- 5. Definir a câmara da cena -->
+    <a-entity camera></a-entity>
+  </a-scene>
+</body>
+</html>

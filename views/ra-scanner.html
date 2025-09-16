@@ -1,0 +1,104 @@
+<!-- DENTRO DE: views/ra-scanner.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scanner de Disciplinas - PlanÉtude</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  
+  <!-- Bibliotecas A-Frame e AR.js -->
+  <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+  <script src="/js/re-scanner.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* A cena AR ocupa o ecrã todo, mas está por baixo de tudo */
+    #ar-scene {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1; /* Fica atrás do nosso cartão */
+    }
+
+    /* O nosso cartão de informação */
+    #info-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50% );
+      
+      width: 85%;
+      max-width: 380px;
+      padding: 25px;
+      
+      background: rgba(44, 62, 80, 0.9); /* Fundo escuro semi-transparente */
+      backdrop-filter: blur(10px); /* Efeito de vidro fosco (moderno) */
+      -webkit-backdrop-filter: blur(10px);
+      
+      color: white;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      
+      /* Animação de entrada/saída */
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, -50%) scale(0.95);
+      transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.4s ease;
+    }
+
+    #info-card.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    #info-card h3 {
+      margin: 0 0 15px 0;
+      color: #2ECC71; /* Verde PlanÉtude */
+      font-size: 1.6rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 10px;
+    }
+
+    #info-card p {
+      margin: 10px 0;
+      font-size: 1rem;
+    }
+    #info-card p strong {
+      color: #bdc3c7; /* Cinzento claro */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- A cena AR, agora apenas um "detector" silencioso no fundo -->
+  <a-scene id="ar-scene" embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+    <a-marker id="meu-marcador" type="pattern" url="/markers/pattern-cubo.patt"></a-marker>
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <!-- O nosso cartão de informação 2D, que será controlado por JavaScript -->
+  <!-- Cartão de Informações (inicialmente escondido) -->
+<div id="info-card" class="info-card">
+  <div class="info-card-header">
+    <h2 id="card-disciplina-nome">A detetar...</h2>
+  </div>
+  <div class="info-card-body">
+    <div class="info-item">
+      <span>Próxima Prova:</span>
+      <strong id="card-proxima-prova">N/A</strong>
+    </div>
+    <div class="info-item">
+      <span>Tarefas Pendentes:</span>
+      <strong id="card-tarefas-pendentes">N/A</strong>
+    </div>
+  </div>
+</div>
+</body>
+</html>

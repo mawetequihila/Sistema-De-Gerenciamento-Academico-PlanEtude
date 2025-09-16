@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minhas Disciplinas - PlanÉtude</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  
+  <!-- CSS do Toastify.js -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <!-- JavaScript do Toastify.js (com 'defer' para não bloquear o carregamento ) -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js" defer></script>
+  <script src="/js/helpers.js" defer></script>
+  <!-- Carrega o script de forma otimizada -->
+  <script src="/js/disciplinas.js" defer></script>
+  
+</head>
+<body>
+
+  <!-- Navegação -->
+  <nav class="navbar container">
+    <span class="logo">.PlanÉtude</span>
+    <a href="/dashboard" class="btn btn-outline">Voltar ao Dashboard</a>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main class="container section">
+    <div class="page-header">
+      <img src="/img/books_12886130.png" width="100" height="100" alt="Livros" />
+      <h1>Minhas Disciplinas</h1>
+    </div>
+
+    <!-- Formulário para Adicionar Nova Disciplina -->
+    <form id="formAdicionar" class="form-inline">
+      <input type="text" id="novaDisciplinaNome" placeholder="Nome da nova disciplina" required />
+      <button type="submit" class="btn">+ Adicionar</button>
+    </form>
+
+    <!-- Container para a Lista de Disciplinas -->
+    <section id="disciplinas-container" class="item-list-container">
+      <p>A carregar disciplinas...</p>
+    </section>
+  </main>
+
+  <!-- Rodapé com Navegação -->
+  <footer class="footer container">
+    <nav class="quick-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/disciplinas">Disciplinas</a>
+      <a href="/notas">Notas</a>
+      <a href="/tarefas">Tarefas</a>
+      <a href="/provas">Provas</a>
+    </nav>
+    <p>Feito para estudantes por PlanÉtude</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minhas Notas - PlanÉtude</title>
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- CSS do Toastify.js -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <!-- JavaScript do Toastify.js (com 'defer' para não bloquear o carregamento ) -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js" defer></script>
+  <script src="/js/helpers.js" defer></script>
+  <script src="/js/notas.js" defer></script>
+</head>
+<body>
+
+  <!-- Navegação -->
+  <nav class="navbar container">
+    <span class="logo">.PlanÉtude</span>
+    <a href="/dashboard" class="btn btn-outline">Voltar ao Dashboard</a>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main class="container section">
+    <div class="page-header">
+      <img src="/img/book_13558899.png" width="100" height="100" alt="Caderno de Notas" />
+      <h1>Gestão de Notas</h1>
+    </div>
+
+    <!-- Caixa de Gestão de Notas -->
+    <div class="form-container" id="notasManagementBox">
+      <div class="form-group">
+        <label for="disciplinaSelect">Selecione a Disciplina:</label>
+        <select id="disciplinaSelect" class="input">
+          <option value="">A carregar disciplinas...</option>
+        </select>
+      </div>
+
+      <!-- O conteúdo dinâmico (visualização ou edição) será inserido aqui -->
+      <div id="notas-content">
+        <p class="empty-message">Selecione uma disciplina para começar.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer container">
+    <nav class="quick-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/disciplinas">Disciplinas</a>
+      <a href="/notas">Notas</a>
+      <a href="/tarefas">Tarefas</a>
+      <a href="/provas">Provas</a>
+    </nav>
+    <p>Feito para estudantes por PlanÉtude</p>
+  </footer>
+
+</body>
+</html>

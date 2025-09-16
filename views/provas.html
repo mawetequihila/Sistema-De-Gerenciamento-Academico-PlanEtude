@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minhas Provas - PlanÉtude</title>
+  <link rel="stylesheet" href="/css/style.css" />
+ 
+  <!-- CSS do Toastify.js -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <!-- JavaScript do Toastify.js (com 'defer' para não bloquear o carregamento ) -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js" defer></script>
+  <script src="/js/helpers.js" defer></script>
+  <script src="/js/provas.js" defer></script>
+</head>
+<body>
+
+  <!-- Navegação -->
+  <nav class="navbar container">
+    <span class="logo">.PlanÉtude</span>
+    <a href="/dashboard" class="btn btn-outline">Voltar ao Dashboard</a>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main class="container section">
+    <div class="page-header">
+      <img src="/img/4119036-removebg-preview.png" width="150" height="150" alt="Calendário de Provas" />
+      <h1>Calendário de Provas</h1>
+    </div>
+
+    <!-- Formulário para Adicionar Nova Prova -->
+<form id="formProvas" class="form-inline">
+  <!-- NOVO: Dropdown para selecionar a disciplina -->
+  <select id="disciplinaSelect" name="disciplina_id" required>
+    <option value="" disabled selected>-- Selecione a Disciplina --</option>
+  </select>
+  <input type="text" id="nomeProva" placeholder="Nome da prova" required>
+  <input type="date" id="dataProva" required>
+  <button type="submit" class="btn">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    <span>Adicionar Prova</span>
+  </button>
+</form>
+
+    <!-- Container para a Lista de Provas -->
+    <section id="provas-container" class="item-list-container">
+      <p>A carregar provas...</p>
+    </section>
+  </main>
+
+  <!-- Rodapé com Navegação -->
+  <footer class="footer container">
+    <nav class="quick-nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/disciplinas">Disciplinas</a>
+      <a href="/notas">Notas</a>
+      <a href="/tarefas">Tarefas</a>
+      <a href="/provas">Provas</a>
+    </nav>
+    <p>Feito para estudantes por PlanÉtude</p>
+  </footer>
+
+</body>
+</html>

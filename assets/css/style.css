@@ -1,0 +1,1275 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GLOBAIS E VARIÁVEIS
+   ========================================================================== */
+
+/* 1.1. Importação de Fontes */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap' );
+
+/* 1.2. Variáveis Globais (Paleta de Cores e Fontes) */
+:root {
+  /* Cores Primárias */
+  --green-primary: #2ECC71;
+  --green-dark: #27AE60;
+  --blue-secondary: #4F9CF9;
+
+  /* Cores Neutras */
+  --white: #FFFFFF;
+  --gray-light: #F5F7FA;
+  --gray-medium: #BDC3C7;
+  --gray-dark: #2C3E50;
+  
+  /* Cores de Feedback */
+  --red-error: #E74C3C;
+  --yellow-warning: #F1C40F;
+
+  /* Tipografia */
+  --font-title: 'Poppins', sans-serif;
+  --font-body: 'Roboto', sans-serif;
+
+  /* Outras Variáveis */
+  --border-radius-sm: 6px;
+  --border-radius-md: 12px;
+  --box-shadow-light: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+/* 1.3. Reset Básico e Estilos Globais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--gray-light);
+  color: var(--gray-dark);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  color: var(--gray-dark);
+  font-weight: 600;
+}
+
+a {
+  text-decoration: none;
+  color: var(--green-primary);
+  transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+  color: var(--green-dark);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   2. COMPONENTES REUTILIZÁVEIS
+   ========================================================================== */
+
+/* 2.1. Botões */
+.btn {
+  display: inline-block; /* Garante que padding e margin funcionem corretamente */
+  background-color: var(--green-primary);
+  color: var(--white);
+  border: 2px solid transparent;
+  padding: 10px 20px;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+  background-color: var(--green-dark);
+  transform: translateY(-2px); /* Efeito sutil de elevação */
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--green-primary);
+  color: var(--green-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--green-primary);
+  color: var(--white);
+}
+
+.btn-full {
+  width: 100%;
+  display: block;
+}
+
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+/* 2.2. Formulários e Inputs */
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--gray-medium);
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--green-primary);
+  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+}
+
+/* 2.3. Layout e Containers */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section {
+  padding: 2rem 0;
+}
+
+/* ==========================================================================
+   3. ESTILOS DE PÁGINAS E COMPONENTES ESPECÍFICOS
+   ========================================================================== */
+
+/* Estilos Adicionais para a Página de Notas Melhorada */
+
+#notasManagementBox .item-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end; /* Alinha os botões à direita */
+  gap: 0.5rem;
+}
+
+/* Formulário vertical dentro do card */
+.form-inline-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-inline-vertical .form-group {
+  margin-bottom: 0; /* Remove a margem extra */
+}
+
+.form-inline-vertical .item-actions {
+  border-top: 1px solid #eee;
+  padding-top: 1.5rem;
+}
+
+
+/* 3.1. Barra de Navegação (Navbar) */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green-primary);
+}
+
+/* 3.2. Rodapé (Footer) e Navegação Rápida */
+.footer {
+  text-align: center;
+  padding: 2rem 0;
+  margin-top: 2rem;
+  border-top: 1px solid #eee;
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.quick-nav a {
+  font-weight: 500;
+}
+
+/* 3.3. Cabeçalho de Página (Page Header) */
+.page-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.page-header img {
+  margin: 0 auto 1rem auto; /* Centraliza a imagem */
+}
+
+.page-header h1 {
+  color: var(--green-primary);
+}
+
+/* 3.4. Container de Formulário (Login, Cadastro) */
+.form-container {
+  max-width: 450px;
+  margin: 2rem auto;
+  background: var(--white);
+  padding: 2rem;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-light);
+}
+
+.form-container h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.form-footer-text {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+/* 3.5. Dashboard */
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--green-primary);
+}
+
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-light);
+  display: flex;
+  flex-direction: column;
+}
+
+.card h2 {
+  margin-bottom: 1rem;
+  color: var(--green-primary);
+}
+
+.card-metric {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.card-metric span {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: var(--green-primary);
+}
+
+.card-list {
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.card-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.card-list li:last-child {
+  border-bottom: none;
+}
+
+/* 3.6. Páginas de Gerenciamento (Disciplinas, Tarefas, Provas) */
+.form-inline {
+  display: flex;
+  flex-wrap: wrap; /* Permite que os itens quebrem para a linha de baixo em ecrãs pequenos */
+  gap: 0.75rem; /* Aumenta um pouco o espaço entre os elementos */
+  margin-bottom: 2rem;
+  align-items: center; /* Alinha verticalmente os itens */
+}
+
+/* --- AQUI ESTÁ A MAGIA --- */
+
+/* Estilo para todos os filhos diretos do formulário (select, input, button) */
+.form-inline > * {
+  flex-grow: 1; /* Permite que todos os elementos cresçam */
+  flex-basis: 200px; /* Define um tamanho base para cada elemento */
+}
+
+/* Estilo específico para o input de texto, para que ele ocupe mais espaço */
+.form-inline input[type="text"] {
+  flex-grow: 2; /* Faz o input de texto crescer o dobro dos outros */
+}
+
+/* Estilo para o botão, para que ele não cresça tanto */
+.form-inline .btn {
+  flex-grow: 0.5; /* Faz o botão crescer menos que os outros */
+  margin: 0; /* Remove a margem padrão que pode estar a interferir */
+}
+
+.item-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--white);
+  border-radius: var(--border-radius-sm);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.item-name {
+  font-weight: 600;
+}
+
+.item-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.list-item.concluida .item-name {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.empty-message, .error-message {
+  text-align: center;
+  padding: 2rem;
+  color: #777;
+  background-color: var(--white);
+  border-radius: var(--border-radius-sm);
+}
+
+.error-message {
+  color: var(--red-error);
+  font-weight: 600;
+}
+
+/* 3.7. Página de Notas */
+.resultado-box {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: #f9f9f9;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid #eee;
+  text-align: left;
+}
+
+.resultado-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.resultado-item:last-child {
+  border-bottom: none;
+}
+
+.resultado-item.media {
+  font-size: 1.2rem;
+}
+
+.resultado-item span {
+  color: #555;
+}
+
+.resultado-box .item-actions {
+  margin-top: 1rem;
+  text-align: right;
+}
+
+/* ==========================================================================
+   4. COMPONENTE MODAL (Pop-up)
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 1000;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  transform: translateY(-50px);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+  transform: translateY(0);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--gray-medium);
+}
+
+.modal-content h2 {
+  text-align: center;
+  color: var(--green-primary);
+  margin-bottom: 1.5rem;
+}
+
+/* Estilos para o avatar dentro do modal */
+.modal-avatar {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1.5rem auto;
+}
+
+.modal-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   CSS FINAL PARA O ÍCONE DE EDIÇÃO DE AVATAR
+   ========================================================================== */
+
+.edit-avatar-label {
+  /* --- Posicionamento --- */
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  
+  /* --- Dimensionamento e Aparência --- */
+  width: 34px;   /* Aumentamos um pouco para dar mais espaço */
+  height: 34px;
+  background: var(--green-primary);
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+  /* --- Centralização do ÍCONE SVG --- */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* --- Interatividade --- */
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
+}
+
+.edit-avatar-label:hover {
+  background-color: var(--green-dark); /* Escurece o fundo no hover */
+  transform: scale(1.1);
+}
+
+/* --- Estilo do Ícone SVG dentro da label --- */
+.edit-avatar-label svg {
+  width: 16px;   /* Define o tamanho do ícone */
+  height: 16px;
+  stroke: var(--white); /* Define a cor do traço do ícone */
+  stroke-width: 2.5;    /* Define a espessura do traço */
+}
+
+/* ==========================================================================
+   5. ESTILOS PARA ÍCONES E LISTAS DE ITENS (Melhorado)
+   ========================================================================== */
+
+.list-item {
+  /* ... (estilos existentes: display: flex, etc.) ... */
+  gap: 1rem; /* Adiciona um espaço entre o conteúdo e os botões */
+}
+
+.item-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* Espaço entre o ícone e o texto */
+  flex-grow: 1; /* Faz esta parte ocupar o espaço disponível */
+}
+
+.item-icon-status {
+  cursor: pointer;
+  color: var(--green-primary);
+  display: flex; /* Ajuda a alinhar o SVG perfeitamente */
+  align-items: center;
+}
+
+.list-item.concluida .item-icon-status {
+  color: var(--gray-medium);
+}
+
+/* Estilo para botões que contêm apenas um ícone */
+.btn-icon {
+  padding: 0.5rem; /* Padding quadrado para botões de ícone */
+  line-height: 0; /* Remove altura extra da linha */
+}
+
+/* Estilo geral para todos os SVGs dentro de botões */
+.btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor; /* O ícone herda a cor do texto do botão */
+}
+
+/* Remove a borda do botão de status para que pareça apenas um ícone clicável */
+.btn-toggle-status {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.btn-toggle-status:hover {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   5. ESTILOS PARA ÍCONES E LISTAS DE ITENS (Melhorado)
+   ========================================================================== */
+
+/* ... (estilos existentes para .list-item, .btn-icon, etc.) ... */
+
+/* Estilo para botões que contêm um ícone E texto */
+.btn {
+  display: inline-flex; /* Usa flexbox para alinhar o conteúdo interno */
+  align-items: center;    /* Alinha verticalmente o ícone e o texto */
+  justify-content: center;/* Alinha horizontalmente */
+  gap: 0.5rem;            /* Adiciona um espaço entre o ícone e o texto */
+}
+
+/* ==========================================================================
+   5. ESTILOS PARA ÍCONES E LISTAS DE ITENS (Melhorado)
+   ========================================================================== */
+
+/* ... (estilos existentes para .list-item, .item-content, etc.) ... */
+
+/* Estilo para ícones genéricos que aparecem ao lado do nome do item */
+.item-icon {
+  color: var(--green-primary);
+  display: flex; /* Ajuda a alinhar o SVG perfeitamente */
+  align-items: center;
+}
+
+/* ==========================================================================
+   6. ESTILOS DA DASHBOARD (Melhorado)
+   ========================================================================== */
+
+/* ... (código existente para .dashboard-header, .dashboard-grid) ... */
+
+.card {
+  /* ... (código existente para .card) ... */
+  display: flex;
+  flex-direction: column; /* Garante que o footer fique em baixo */
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--gray-light);
+  padding-bottom: 1rem;
+}
+
+.card-icon-wrapper {
+  background-color: var(--green-light, #E8F8F5); /* Cor de fundo suave */
+  color: var(--green-primary);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-icon-wrapper svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+}
+
+.card-header h2 {
+  margin: 0;
+  border: none;
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.card-body {
+  flex-grow: 1; /* Faz o corpo do card crescer, empurrando o footer para baixo */
+}
+
+.card-footer {
+  margin-top: 1.5rem;
+  text-align: right;
+}
+
+.card-footer .btn {
+  margin-top: 0; /* Remove a margem padrão do botão no footer */
+}
+
+/* --- Skeleton Loader --- */
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-item {
+  height: 20px;
+  width: 80%;
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 0.75rem;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+/* ==========================================================================
+   7. ANIMAÇÕES E TRANSIÇÕES
+   ========================================================================== */
+
+/* Animação de entrada para itens da lista */
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Aplica a animação a cada item da lista */
+.list-item {
+  /* ... estilos existentes ... */
+  animation: fadeInSlideUp 0.5s ease-out forwards;
+}
+
+/* Melhora as transições em botões e links */
+.btn, a {
+  /* ... estilos existentes ... */
+  transition: all 0.3s ease; /* Transição suave para todas as propriedades */
+}
+
+.btn:hover {
+  /* ... estilos existentes ... */
+  transform: translateY(-2px); /* Efeito subtil de "levantar" */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* /css/style.css */
+
+/* Animação de entrada para itens da lista */
+@keyframes fadeInSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Aplica a animação a cada item da lista */
+.list-item {
+  /* ... */
+  animation: fadeInSlideUp 0.5s ease-out forwards;
+}
+
+/* Melhora as transições em botões e links */
+.btn, a {
+  /* ... */
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  /* ... */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* /css/style.css (dentro da secção de animações) */
+
+/* Animação para a caixa de resultados na página de notas */
+.resultado-box {
+  animation: fadeInSlideUp 0.5s ease-out forwards;
+}
+
+/* ==========================================================================
+   4. ESTILOS DO MODAL (Melhorado com Animações)
+   ========================================================================== */
+
+/* ... (estilos existentes para .modal-overlay, .modal-content) ... */
+
+.modal-overlay {
+  /* ... */
+  opacity: 0; /* Começa invisível */
+  visibility: hidden; /* Começa escondido */
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1; /* Fica visível */
+  visibility: visible;
+}
+
+.modal-content {
+  /* ... */
+  transform: scale(0.95); /* Começa ligeiramente mais pequeno */
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+  transform: scale(1); /* Volta ao tamanho normal */
+  opacity: 1;
+}
+
+/* ==========================================================================
+   7. ANIMAÇÕES E TRANSIÇÕES (Melhorado com Spinners)
+   ========================================================================== */
+
+/* ... (estilos existentes para @keyframes, .list-item, .btn, etc.) ... */
+
+/* Estilo do Spinner de Carregamento */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Animação de rotação para o spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Classe para desativar botões durante o carregamento */
+.btn.loading {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   6. ESTILOS DA DASHBOARD (Melhorado com Efeito 3D)
+   ========================================================================== */
+
+/* ... (estilos existentes para .dashboard-grid) ... */
+
+.card {
+  /* ... (estilos existentes) ... */
+  position: relative; /* Necessário para o posicionamento do reflexo */
+  transform-style: preserve-3d; /* Ativa o contexto 3D */
+  transform: perspective(1000px); /* Define a profundidade da perspetiva */
+  transition: transform 0.1s ease; /* Transição suave para o efeito */
+  overflow: hidden; /* Esconde o reflexo que sai fora do cartão */
+}
+
+/* Efeito de reflexo de luz (glare) */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none; /* Garante que o reflexo não interfere com o clique */
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+/* ==========================================================================
+   8. FUNDO 3D E ELEMENTOS DE BACKGROUND
+   ========================================================================== */
+
+#background-3d {
+  position: fixed; /* Fica fixo no ecrã, mesmo com scroll */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* Coloca o canvas atrás de todo o outro conteúdo */
+  overflow: hidden; /* Garante que nada saia dos limites */
+}
+
+/* Garante que o fundo do body seja transparente para que o canvas seja visível */
+body {
+  /* ... (estilos existentes) ... */
+  background-color: transparent; /* Remove a cor de fundo sólida */
+}
+
+/* Adiciona um fundo de fallback e um gradiente subtil sobre o canvas */
+.main-wrapper { /* Precisamos de um novo wrapper no HTML */
+    background-color: transparent;
+    position: relative; /* Ajuda no empilhamento de camadas (z-index) */
+    z-index: 1;
+}
+
+/* ==========================================================================
+   6. ESTILOS DA DASHBOARD (Melhorado com Indicadores)
+   ========================================================================== */
+
+/* ... (estilos existentes do .card) ... */
+
+/* Estilos para os indicadores de performance */
+.card.card-success {
+  box-shadow: 0 0 20px rgba(46, 204, 113, 0.3); /* Brilho verde */
+}
+
+.card.card-warning {
+  box-shadow: 0 0 20px rgba(52, 152, 219, 0.3); /* Brilho azul */
+}
+
+.card.card-danger {
+  box-shadow: 0 0 20px rgba(231, 76, 60, 0.3); /* Brilho vermelho */
+}
+
+/* ==========================================================================
+   6. ESTILOS DA DASHBOARD (Melhorado com Barra de Progresso)
+   ========================================================================== */
+
+/* ... (estilos existentes do .card, etc.) ... */
+
+/* Estilos para a secção de progresso */
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+
+.progress-percent-text {
+  font-weight: 600;
+  color: var(--green-primary);
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background-color: var(--gray-light);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 1.5rem; /* Espaço entre a barra e a lista */
+}
+
+.progress-bar-fill {
+  width: 0%; /* Começa com 0% */
+  height: 100%;
+  background-color: var(--green-primary);
+  border-radius: 4px;
+  transition: width 0.5s ease-out; /* Animação suave do preenchimento */
+}
+
+/* ==========================================================================
+   6. ESTILOS DA DASHBOARD (Melhorado com Destaque de Prova)
+   ========================================================================== */
+
+/* ... (estilos existentes do .card, etc.) ... */
+
+/* Estilo para o item da lista em destaque */
+.card-list .list-item.highlight {
+  background-color: var(--green-light, #E8F8F5); /* Um fundo suave para destacar */
+  border-left: 4px solid var(--green-primary);
+  font-weight: 600;
+}
+
+/* Estilo para o contador de dias restantes */
+.days-remaining {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--red); /* Cor de alerta para urgência */
+  margin-left: 0.5rem;
+  background-color: rgba(231, 76, 60, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   5.1. Dashboard (Layout de Colunas)
+   ========================================================================== */
+
+.dashboard-layout {
+  display: flex;
+  flex-wrap: wrap; /* Permite que as colunas quebrem em ecrãs pequenos */
+  gap: 1.5rem;
+}
+
+.dashboard-main-column {
+  flex: 2; /* Ocupa 2/3 do espaço */
+  min-width: 320px; /* Largura mínima antes de quebrar */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dashboard-side-column {
+  flex: 1; /* Ocupa 1/3 do espaço */
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Cartão de Boas-Vindas Alternativo */
+.welcome-card-alt {
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+  color: var(--white);
+}
+
+.welcome-card-alt h2 {
+  color: var(--white);
+  font-size: 1.8rem;
+}
+
+.welcome-card-alt p {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
+
+/* Container para os gráficos de notas */
+#grades-chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.grade-chart-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.grade-chart-item .discipline-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* /css/style.css */
+
+/* ... (na secção 5.1. Dashboard) ... */
+
+.grade-chart-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.grade-chart-item .discipline-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* --- AQUI ESTÁ A CORREÇÃO PRINCIPAL --- */
+.chart-canvas-wrapper {
+  position: relative; /* Necessário para o Chart.js funcionar bem */
+  height: 40px;      /* Altura fixa para cada barra de gráfico */
+}
+
+/* ==========================================================================
+   5.1. Dashboard (Estilos para o Hero Card)
+   ========================================================================== */
+
+.hero-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Duas colunas de tamanho igual */
+  align-items: center;
+  gap: 2rem;
+  background: linear-gradient(135deg, var(--green-dark), var(--green-primary));
+  color: var(--white);
+  padding: 2rem;
+}
+
+.hero-welcome h2 {
+  color: var(--white);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.hero-welcome p {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
+
+.hero-chart-container {
+  position: relative;
+  height: 250px; /* Altura para o gráfico de radar */
+}
+
+/* Em ecrãs mais pequenos, o layout muda para uma única coluna */
+@media (max-width: 900px) {
+  .hero-card {
+    grid-template-columns: 1fr; /* Uma única coluna */
+    text-align: center;
+  }
+}
+
+/* /css/style.css */
+
+/* ==========================================================================
+   5.1. Dashboard (Layout Simétrico 2x2)
+   ========================================================================== */
+
+.dashboard-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Duas colunas de tamanho igual */
+  gap: 1.5rem;
+}
+
+/* Garante que os cartões tenham a mesma altura */
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body {
+  flex-grow: 1; /* Faz o corpo do cartão crescer */
+}
+
+/* Estilos para o Gráfico de Gauge */
+.gauge-container {
+  position: relative;
+  width: 100%;
+  max-width: 250px; /* Limita o tamanho do gráfico */
+  margin: 0 auto 1.5rem auto; /* Centraliza e adiciona espaço */
+  height: 125px; /* Metade da largura para um semicírculo */
+}
+
+.gauge-value-text {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gray-dark);
+}
+
+/* Em ecrãs pequenos, os cartões empilham-se */
+@media (max-width: 900px) {
+  .dashboard-grid-2x2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* /css/style.css */
+
+/* Na secção de listas de itens */
+.item-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.item-tag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #777;
+  background-color: #f0f0f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-top: 4px;
+  align-self: flex-start; /* Faz a tag ter o tamanho do seu conteúdo */
+}
+
+/* DENTRO DE: /css/style.css */
+
+.card.card-highlight {
+  background: linear-gradient(135deg, var(--green-primary ), var(--green-dark));
+  color: var(--white);
+  
+}
+.card.card-highlight h2,
+.card.card-highlight .card-icon-wrapper {
+  color: var(--white);
+}
+.card.card-highlight .card-icon-wrapper {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+.card.card-highlight .btn {
+  background-color: var(--white);
+  color: var(--green-dark);
+}
+
+
+/* DENTRO DE: /css/style.css */
+
+/* ==========================================================================
+   9. UPGRADE DA PÁGINA DE LOGIN
+   ========================================================================== */
+
+.login-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Duas colunas de tamanho igual */
+  align-items: center;
+  gap: 3rem;
+  min-height: 70vh; /* Garante que o layout ocupe a altura do ecrã */
+}
+
+.login-visual h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gray-dark );
+}
+
+.login-visual p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-top: 1rem;
+  max-width: 450px;
+}
+
+.login-visual lottie-player {
+  max-width: 400px;
+  margin-top: 2rem;
+}
+
+.login-form-wrapper .form-container {
+  margin: 0; /* Remove a margem padrão para se alinhar no grid */
+}
+
+/* Validação em tempo real */
+.form-group .error-message {
+  color: var(--red-error);
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  display: none; /* Escondido por padrão */
+  height: 1em; /* Reserva espaço para não "saltar" */
+}
+
+.form-group.invalid input {
+  border-color: var(--red-error);
+}
+
+.form-group.invalid .error-message {
+  display: block; /* Mostra a mensagem de erro */
+}
+
+/* Responsividade para telemóveis */
+@media (max-width: 992px) {
+  .login-layout {
+    grid-template-columns: 1fr; /* Uma única coluna */
+  }
+  .login-visual {
+    text-align: center;
+    display: none; /* Esconde a parte visual em ecrãs pequenos para focar no formulário */
+  }
+}
+
+/* DENTRO DE: /css/style.css */
+
+/* ==========================================================================
+   10. UPGRADE DA PÁGINA DE CADASTRO
+   ========================================================================== */
+
+/* Reutilizamos .login-layout, .login-visual, etc. da página de login */
+
+.profile-preview-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.profile-preview-group .profile-image-wrapper {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin-top: 0.5rem;
+}
+
+.profile-preview-group img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gray-light );
+}
+
+/* Reutilizamos .edit-avatar-label que já foi estilizado para o modal */

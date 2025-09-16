@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - PlanÉtude</title>
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+  <!-- Scripts (carregados de forma otimizada ) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js" defer></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js" defer></script>
+  <script src="/js/helpers.js" defer></script>
+  <script src="/js/dashboard.js" defer></script>
+</head>
+<body>
+
+  <!-- Fundo 3D será renderizado aqui -->
+  <div id="background-3d"></div>
+
+  <!-- Wrapper principal para todo o conteúdo visível -->
+  <div class="main-wrapper">
+    
+    <!-- Barra de Navegação -->
+    <nav class="navbar container">
+      <span class="logo">.PlanÉtude</span>
+      <a href="/login" class="btn btn-outline">Sair</a>
+    </nav>
+
+    <!-- Conteúdo Principal da Dashboard -->
+    <main class="container section">
+      
+      <!-- Cabeçalho de Boas-Vindas -->
+      <header class="dashboard-header">
+        <img id="fotoUsuario" src="/img/default-avatar.png" alt="Foto de Perfil" class="profile-avatar" />
+        <h1>Olá, <span id="nomeUsuario">Usuário</span>!</h1>
+      </header>
+
+      <!-- Grid Simétrico 2x2 para os cartões -->
+      <div class="dashboard-grid-2x2">
+  
+        <!-- 1. Cartão de Notas com Gráfico de Gauge -->
+        <section class="card" id="card-notas" data-tilt>
+          <div class="card-header">
+            <div class="card-icon-wrapper" id="icon-notas"></div>
+            <h2>Média Geral</h2>
+          </div>
+          <div class="card-body">
+            <div class="gauge-container">
+              <canvas id="gauge-chart"></canvas>
+              <div id="gauge-value" class="gauge-value-text">N/A</div>
+            </div>
+            <ul id="listaNotasDetalhes" class="card-list">
+              <li class="skeleton-item"></li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <a href="/notas" class="btn">Ver Detalhes</a>
+          </div>
+        </section>
+      
+        <!-- 2. Cartão de Tarefas -->
+        <section class="card" id="card-tarefas" data-tilt>
+          <div class="card-header">
+            <div class="card-icon-wrapper" id="icon-tarefas"></div>
+            <h2>Tarefas Pendentes</h2>
+          </div>
+          <div class="card-body">
+            <div class="progress-info">
+              <span id="progress-text">A calcular...</span>
+              <span id="progress-percent" class="progress-percent-text"></span>
+            </div>
+            <div class="progress-bar-container">
+              <div id="progress-bar" class="progress-bar-fill"></div>
+            </div>
+            <ul id="listaTarefas" class="card-list">
+              <li class="skeleton-item"></li>
+              <li class="skeleton-item"></li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <a href="/tarefas" class="btn">Gerir Tarefas</a>
+          </div>
+        </section>
+      
+        <!-- 3. Cartão de Provas -->
+        <section class="card" id="card-provas" data-tilt>
+          <div class="card-header">
+            <div class="card-icon-wrapper" id="icon-provas"></div>
+            <h2>Próximas Provas</h2>
+          </div>
+          <div class="card-body">
+            <ul id="listaProvas" class="card-list">
+              <li class="skeleton-item"></li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <a href="/provas" class="btn">Ver Calendário</a>
+          </div>
+        </section>
+      
+        <!-- 4. Cartão de Disciplinas -->
+        <section class="card" id="card-disciplinas" data-tilt>
+          <div class="card-header">
+            <div class="card-icon-wrapper" id="icon-disciplinas"></div>
+            <h2>Minhas Disciplinas</h2>
+          </div>
+          <div class="card-body">
+            <ul id="listaDisciplinas" class="card-list">
+              <li class="skeleton-item"></li>
+              <li class="skeleton-item"></li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <a href="/disciplinas" class="btn">Gerir Disciplinas</a>
+          </div>
+        </section>
+
+        <section class="card card-highlight" id="card-scanner-ra" data-tilt>
+  <div class="card-header">
+    <div class="card-icon-wrapper">
+      <!-- Ícone de Scan -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="7" y="7" width="10" height="10" rx="1"></rect></svg>
+    </div>
+    <h2>Scanner Inteligente</h2>
+  </div>
+  <div class="card-body">
+    <p>Aponte a sua câmara para um texto e obtenha resumos, dicas e mais, com o poder da IA.</p>
+  </div>
+  <div class="card-footer">
+    <a href="/ocr-teste" class="btn">Iniciar Scanner</a>
+  </div>
+</section>
+      
+      </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer container">
+      <nav class="quick-nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/disciplinas">Disciplinas</a>
+        <a href="/notas">Notas</a>
+        <a href="/tarefas">Tarefas</a>
+        <a href="/provas">Provas</a>
+      </nav>
+      <p>Feito para estudantes por PlanÉtude</p>
+    </footer>
+
+  </div>
+
+  <!-- Modal de Edição de Perfil (escondido por padrão ) -->
+  <div id="perfilModal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="closeModalBtn">&times;</button>
+      <h2>Editar Perfil</h2>
+      
+      <form id="formEditarPerfil">
+        <div class="modal-avatar">
+          <img id="modalFotoPreview" src="/img/default-avatar.png" alt="Pré-visualização da foto" />
+          <label for="modalInputFoto" class="edit-avatar-label" title="Alterar foto">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+            </svg>
+          </label>
+          <input type="file" id="modalInputFoto" name="imagem" accept="image/*" style="display: none;" />
+        </div>
+  
+        <div class="form-group">
+          <label for="modalNome">Nome:</label>
+          <input type="text" id="modalNome" name="nome" required />
+        </div>
+  
+        <div class="form-group">
+          <label for="modalEmail">Email (não pode ser alterado ):</label>
+          <input type="email" id="modalEmail" name="email" readonly disabled />
+        </div>
+  
+        <div class="item-actions">
+          <button type="submit" class="btn btn-full">💾 Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!-- DENTRO DE: views/ocr-teste.html -->
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scanner Inteligente - PlanÉtude</title>
+  <link rel="stylesheet" href="/css/style.css"> <!-- Reutilizamos o seu CSS principal -->
+  <style>
+    /* Estilos específicos para esta página */
+    body { background-color: #111; color: white; }
+    .scanner-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem;
+    }
+    #video-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--green-primary);
+    }
+    video { width: 100%; height: auto; display: block; }
+    #scan-button { margin-top: 1rem; }
+    #status { margin: 1rem; font-size: 1.1rem; font-style: italic; color: var(--gray-medium); }
+    
+    /* Cartão de Resultados */
+    .results-card {
+      background-color: #222;
+      border-radius: 12px;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 600px;
+      margin-top: 1rem;
+      display: none; /* Começa escondido */
+    }
+    .results-card.visible { display: block; }
+    .results-card h2 { color: var(--green-primary); }
+    .results-card h3 { margin-top: 1rem; border-bottom: 1px solid #444; padding-bottom: 0.5rem; }
+    .results-card ul { padding-left: 1.5rem; }
+    .results-card li { margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="scanner-container">
+    <h1>Scanner Inteligente</h1>
+    <nav class="navbar container">
+    <a href="/dashboard" class="btn btn-outline">Voltar</a>
+    </nav>
+    <div id="video-container">
+      <video id="video" autoplay playsinline></video>
+    </div>
+    <button id="scan-button" class="btn">Analisar Texto</button>
+    <p id="status">Aponte para um texto e clique em "Analisar"</p>
+    
+    <!-- O nosso novo cartão de resultados -->
+    <div id="results-card" class="results-card">
+      <h2 id="resultado-topico">Tópico</h2>
+      
+      <h3>Explicação</h3>
+      <p id="resultado-explicacao"></p>
+      
+      <h3>Dicas de Estudo</h3>
+      <ul id="resultado-dicas"></ul>
+      
+      <h3>Vídeos Sugeridos</h3>
+      <ul id="resultado-videos"></ul>
+    </div>
+  </div>
+
+  <!-- Bibliotecas e nosso script -->
+  <script src='https://cdn.jsdelivr.net/npm/tesseract.js@2/dist/tesseract.min.js' defer></script>
+  <script>
+   document.addEventListener('DOMContentLoaded', ( ) => {
+      const video = document.getElementById('video');
+      const scanButton = document.getElementById('scan-button');
+      const statusEl = document.getElementById('status');
+      
+      // Elementos do cartão de resultados
+      const resultsCard = document.getElementById('results-card');
+      const topicoEl = document.getElementById('resultado-topico');
+      const explicacaoEl = document.getElementById('resultado-explicacao');
+      const dicasEl = document.getElementById('resultado-dicas');
+      const videosEl = document.getElementById('resultado-videos');
+
+      // 1. Iniciar a câmara
+      async function startCamera() {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+          video.srcObject = stream;
+        } catch (err) {
+          statusEl.textContent = "Erro ao aceder à câmara. Verifique as permissões.";
+        }
+      }
+
+      // 2. Função para scanear e chamar a IA
+      async function scanAndAnalyze() {
+        if (!video.srcObject) return alert('A câmara não está ativa.');
+
+        statusEl.textContent = 'A ler o texto...';
+        scanButton.disabled = true;
+        resultsCard.classList.remove('visible');
+
+        const canvas = document.createElement('canvas');
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        try {
+          // --- Parte 1: OCR com Tesseract ---
+          const { data: { text } } = await Tesseract.recognize(canvas, 'por');
+          const textoReconhecido = text.trim();
+          
+          if (!textoReconhecido) {
+            throw new Error("Nenhum texto foi reconhecido.");
+          }
+          
+          statusEl.textContent = `Texto reconhecido: "${textoReconhecido}". A gerar conteúdo...`;
+
+          // --- Parte 2: Chamar a nossa API de IA ---
+          const response = await fetch('/api/ia/analisar-texto', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ texto: textoReconhecido }),
+          });
+
+          if (!response.ok) {
+            throw new Error("A API de IA retornou um erro.");
+          }
+
+          const data = await response.json();
+          
+          // --- Parte 3: Exibir os resultados ---
+          displayResults(textoReconhecido, data);
+          statusEl.textContent = 'Análise concluída! Role para baixo para ver.';
+
+        } catch (err) {
+          console.error('Erro no processo:', err);
+          statusEl.textContent = `Erro: ${err.message}`;
+        } finally {
+          scanButton.disabled = false;
+        }
+      }
+
+      // 3. Função para preencher o cartão de resultados
+     // 3. Função para preencher o cartão de resultados (VERSÃO CORRIGIDA E DEFENSIVA)
+function displayResults(topico, data) {
+  topicoEl.textContent = topico;
+  explicacaoEl.textContent = data.explicacao || "Nenhuma explicação gerada.";
+  
+  // Limpa listas antigas
+  dicasEl.innerHTML = '';
+  videosEl.innerHTML = '';
+
+  // Verifica se 'data.dicas' é um array antes de usar o forEach
+  if (Array.isArray(data.dicas)) {
+    data.dicas.forEach(dica => {
+      const li = document.createElement('li');
+      li.textContent = dica;
+      dicasEl.appendChild(li);
+    });
+  } else {
+    dicasEl.innerHTML = '<li>Nenhuma dica de estudo gerada.</li>';
+  }
+
+  // CORREÇÃO PRINCIPAL: Usa 'data.topicosDeVideo' em vez de 'data.videos'
+  // Também verifica se é um array
+  if (Array.isArray(data.topicosDeVideo)) {
+    data.topicosDeVideo.forEach(topicoVideo => {
+      const li = document.createElement('li');
+      // Agora, em vez de criar um link, apenas exibimos o tópico de pesquisa
+      li.textContent = `Pesquisar: "${topicoVideo}"`;
+      videosEl.appendChild(li);
+    });
+  } else {
+    videosEl.innerHTML = '<li>Nenhuma sugestão de vídeo gerada.</li>';
+  }
+
+  resultsCard.classList.add('visible');
+}
+
+      // --- Ponto de Entrada ---
+      startCamera();
+      scanButton.addEventListener('click', scanAndAnalyze);
+    });
+  </script>
+</body>
+</html>
+<!-- FIM DE: views/ocr-teste.html -->

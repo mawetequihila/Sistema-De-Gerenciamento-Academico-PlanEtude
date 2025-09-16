@@ -1,0 +1,63 @@
+<!-- DENTRO DE: views/login.html -->
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - PlanÉtude</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  
+  <!-- Scripts necessários para esta página -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js" defer></script>
+  <script src="/js/helpers.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="/js/login.js" defer></script>
+</head>
+<body>
+  <!-- Canvas para a animação de fundo -->
+  <div id="background-3d"></div>
+
+  <div class="main-wrapper">
+    <nav class="navbar container">
+      <span class="logo">.PlanÉtude</span>
+      <a href="/" class="btn btn-outline">Home</a>
+    </nav>
+
+    <main class="container section">
+      <div class="login-layout">
+        
+        <!-- Coluna Esquerda: Visual -->
+        <div class="login-visual">
+          <h1>Bem-vindo de volta.</h1>
+          <p>A sua jornada de aprendizagem continua aqui. Faça login para aceder à sua dashboard personalizada.</p>
+          <!-- Animação Lottie para ilustrar o login -->
+          <lottie-player src="/animacoes/login success.json" background="transparent" speed="1" loop autoplay></lottie-player>
+        </div>
+
+        <!-- Coluna Direita: Formulário -->
+        <div class="login-form-wrapper">
+          <div class="form-container">
+            <h2>Aceda à sua conta</h2>
+            <form id="loginForm">
+              <div class="form-group">
+                <label for="email">O seu E-mail:</label>
+                <input type="email" id="email" name="email" placeholder="exemplo@email.com" required />
+                <small class="error-message" id="email-error"></small>
+              </div>
+              <button type="submit" id="login-button" class="btn btn-full">Entrar</button>
+            </form>
+            <p class="form-footer-text">
+              Não tem uma conta? <a href="/cadastro">Criar uma conta</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  
+  <!-- Script do Lottie Player -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js" defer></script>
+</body>
+</html>

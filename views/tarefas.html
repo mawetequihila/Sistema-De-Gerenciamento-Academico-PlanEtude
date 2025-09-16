@@ -1,0 +1,49 @@
+<!-- DENTRO DE: views/tarefas.html -->
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minhas Tarefas - PlanÉtude</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+</head>
+<body>
+  <div class="main-wrapper">
+    <nav class="navbar container">
+      <span class="logo">.PlanÉtude</span>
+      <a href="/dashboard" class="btn btn-outline">Voltar</a>
+    </nav>
+
+    <main class="container section">
+      <header class="page-header">
+        <img src="/img/checklist_2666505.png" width="150" height="150" alt="Checklist">
+        <h1>Minhas Tarefas</h1>
+      </header>
+      
+      <form id="formTarefas" class="form-inline">
+        <select id="disciplinaSelect" name="disciplina_id" required>
+          <option value="" disabled selected>-- Selecione a Disciplina --</option>
+        </select>
+        <input type="text" id="descricaoTarefa" placeholder="Digite uma nova tarefa..." required>
+        <button type="submit" class="btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <span>Adicionar Tarefa</span>
+        </button>
+      </form>
+
+      <div id="tarefas-container" class="item-list-container">
+        <p class="empty-message">A carregar tarefas...</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ORDEM DOS SCRIPTS É CRUCIAL -->
+  <!-- 1. Biblioteca externa -->
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <!-- 2. Nossas funções e variáveis globais -->
+  <script src="/js/helpers.js"></script>
+  <!-- 3. O script específico da página, que depende dos anteriores -->
+  <script src="/js/tarefas.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!-- DENTRO DE: views/cadastro.html -->
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro - PlanÉtude</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  
+  <!-- Scripts necessários -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js" defer></script>
+  <script src="/js/helpers.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="/js/cadastro.js" defer></script>
+</head>
+<body>
+  <div id="background-3d"></div>
+
+  <div class="main-wrapper">
+    <nav class="navbar container">
+      <span class="logo">.PlanÉtude</span>
+      <a href="/" class="btn btn-outline">Home</a>
+    </nav>
+
+    <main class="container section">
+      <div class="login-layout">
+        
+        <!-- Coluna Esquerda: Visual -->
+        <div class="login-visual">
+          <h1>Junte-se à Comunidade.</h1>
+          <p>Crie a sua conta e comece a organizar os seus estudos de forma inteligente e visual.</p>
+          <lottie-player src="/animacoes/register.json" background="transparent" speed="1" loop autoplay></lottie-player>
+        </div>
+
+        <!-- Coluna Direita: Formulário -->
+        <div class="login-form-wrapper">
+          <div class="form-container">
+            <h2>Crie a sua conta</h2>
+            <form id="cadastroForm" novalidate>
+              
+              <div class="form-group profile-preview-group">
+                <label>Foto de Perfil</label>
+                <div class="profile-image-wrapper">
+                  <img id="fotoPreview" src="/img/default-avatar.png" alt="Pré-visualização da foto" />
+                  <label for="imagem" class="edit-avatar-label" title="Escolher foto">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
+                  </label>
+                  <input type="file" id="imagem" name="imagem" accept="image/*" style="display: none;" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="nome">Nome Completo:</label>
+                <input type="text" id="nome" name="nome" placeholder="O seu nome" required />
+                <small class="error-message" id="nome-error"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="email">O seu E-mail:</label>
+                <input type="email" id="email" name="email" placeholder="exemplo@email.com" required />
+                <small class="error-message" id="email-error"></small>
+              </div>
+
+              <button type="submit" id="cadastro-button" class="btn btn-full">Criar Conta</button>
+            </form>
+            <p class="form-footer-text">
+              Já tem uma conta? <a href="/login">Entrar</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js" defer></script>
+</body>
+</html>
